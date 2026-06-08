@@ -1,0 +1,520 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+    --navy:       #1a3a5c;
+    --blue:       #2563a8;
+    --blue-light: #3b82c4;
+    --gold:       #e5a920;
+    --gold-hover: #c8911a;
+    --white:      #ffffff;
+    --gray-bg:    #f4f6f9;
+    --text-dark:  #1e293b;
+    --text-muted: #64748b;
+    --danger:     #dc2626;
+    --success:    #16a34a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', arial;
+    background-color: var(--gray-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── NAVBAR ─── */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--white);
+    padding: 14px 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.nav-icon {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.nav-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-family: 'Merriweather', serif;
+    font-weight: 900;
+    font-size: 17px;
+    color: var(--navy);
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.brand-sub {
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 4px;
+}
+
+.nav-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--blue);
+    background: rgba(37, 99, 168, 0.08);
+}
+
+/* Apply Now / Login buttons in nav */
+.nav-btn {
+    background: transparent;
+    border: 2px solid var(--blue) !important;
+    color: var(--blue) !important;
+    border-radius: 25px !important;
+    padding: 7px 18px !important;
+    font-weight: 700 !important;
+    transition: background 0.2s, color 0.2s !important;
+}
+
+.nav-btn:hover {
+    background: var(--blue) !important;
+    color: var(--white) !important;
+}
+
+.apply-btn {
+    background: var(--blue) !important;
+    color: var(--white) !important;
+    border-color: var(--blue) !important;
+}
+
+.apply-btn:hover {
+    background: var(--navy) !important;
+    border-color: var(--navy) !important;
+}
+
+
+.logout-btn {
+    background: transparent !important;
+    border-color: var(--danger) !important;
+    color: var(--danger) !important;
+}
+
+.logout-btn:hover {
+    background: var(--danger) !important;
+    color: var(--white) !important;
+}
+
+/* ─── HERO SECTION ─── */
+.hero {
+    flex: 1;
+    position: relative;
+    min-height: calc(100vh - 68px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    /* gradient overlay simulating the photo's purple-gold theme */
+    background:
+        linear-gradient(
+            135deg,
+            rgba(80, 40, 140, 0.82) 0%,
+            rgba(37, 99, 168, 0.65) 40%,
+            rgba(200, 130, 20, 0.60) 100%
+        ),
+        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+    /* extra depth layer */
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    padding: 40px 24px;
+    animation: fadeUp 0.9s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-sub {
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.80);
+    margin-bottom: 18px;
+}
+
+.hero-title {
+    font-family: 'Merriweather', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+
+.hero-quote {
+    font-size: clamp(15px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.88);
+    font-style: italic;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 14px 38px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    box-shadow: 0 4px 18px rgba(37,99,168,0.45);
+}
+
+.btn-primary:hover {
+    background: var(--navy);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 14px 38px;
+    background: var(--gold);
+    color: var(--white);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    box-shadow: 0 4px 18px rgba(229,169,32,0.45);
+}
+
+.btn-secondary:hover {
+    background: var(--gold-hover);
+    transform: translateY(-2px);
+}
+
+/* ─── FORM SECTION (Login / Register) ─── */
+.form-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #e8f0fc 0%, #f4f6f9 100%);
+}
+
+.form-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    padding: 44px 48px;
+    width: 100%;
+    max-width: 700px;
+    animation: fadeUp 0.6s ease both;
+}
+
+.form-card--narrow {
+    max-width: 460px;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.form-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.form-header h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.form-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* Form elements */
+.scholar-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 16px;
+    border: 1.5px solid #dde3ec;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    background: #fafbfd;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37,99,168,0.12);
+    background: var(--white);
+}
+
+.form-group input::placeholder {
+    color: #aab4c4;
+}
+
+.btn-submit {
+    margin-top: 8px;
+    padding: 14px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    box-shadow: 0 4px 14px rgba(37,99,168,0.35);
+}
+
+.btn-submit:hover {
+    background: var(--navy);
+    transform: translateY(-1px);
+}
+
+.form-footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.form-footer a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ─── ALERTS ─── */
+.alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.alert-error {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: var(--danger);
+}
+
+.alert-error ul {
+    padding-left: 18px;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: var(--success);
+}
+
+.alert-success a {
+    color: var(--success);
+    font-weight: 700;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    padding: 16px 20px;
+    font-size: 13px;
+    z-index: 1000;
+}
+
+.login-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    padding: 44px 48px;
+    width: 100%;
+    max-width: 460px;
+    margin: auto;
+    animation: fadeUp 0.6s ease both;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.card-header h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.card-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.login-btn {
+    margin-top: 8px;
+    padding: 14px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.25s, transform 0.2s;
+}
+
+.login-btn:hover {
+    background: var(--navy);
+}
+
+.card-footer {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.card-footer a {
+    color: var(--blue);
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+    .navbar {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 32px 24px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
